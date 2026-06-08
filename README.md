@@ -5,25 +5,25 @@ Repositorio responsavel por subir o DevQuest completo com Docker: PostgreSQL, ba
 ## Requisitos
 
 - Docker Desktop instalado e aberto.
-- Repositorios `devquest-docker`, `devquest-back` e `devquest-front` clonados localmente.
+- Repositorios `devquest-docker`, `devquest-system-backend` e `TrabalhoWebDevQuest-` clonados localmente.
 
 ## Estrutura recomendada
 
-Mantenha os tres repositorios como pastas irmas:
+Mantenha os tres repositorios como pastas irmas. Se voce usar `git clone` normal, o Git vai criar exatamente estes nomes:
 
 ```text
 DevQuest/
 ├── devquest-docker/
-├── devquest-back/
-└── devquest-front/
+├── devquest-system-backend/
+└── TrabalhoWebDevQuest-/
 ```
 
 Clone os repositorios:
 
 ```bash
-git clone https://github.com/paulo-edvandro/devquest-docker.git devquest-docker
-git clone https://github.com/paulo-edvandro/devquest-system-backend.git devquest-back
-git clone https://github.com/Evertonalencard/TrabalhoWebDevQuest-.git devquest-front
+git clone https://github.com/paulo-edvandro/devquest-docker.git
+git clone https://github.com/paulo-edvandro/devquest-system-backend.git
+git clone https://github.com/Evertonalencard/TrabalhoWebDevQuest-.git
 ```
 
 ## Setup
@@ -46,7 +46,16 @@ No Windows PowerShell:
 Copy-Item .env.docker.example .env.docker
 ```
 
-Se as pastas do backend ou frontend tiverem outros nomes, ajuste no `.env.docker`:
+Com os nomes criados pelo `git clone` normal, nao precisa alterar `BACKEND_PATH` nem `FRONTEND_PATH`.
+
+Se voce clonar com outro nome de pasta, ou se os repositorios estiverem em outro local, ajuste no `.env.docker`:
+
+```env
+BACKEND_PATH=../devquest-system-backend
+FRONTEND_PATH=../TrabalhoWebDevQuest-
+```
+
+Exemplo com nomes personalizados:
 
 ```env
 BACKEND_PATH=../devquest-back
@@ -132,7 +141,6 @@ http://localhost:3002/health
 - O `docker-compose.yml` fica neste repositorio.
 - Os Dockerfiles tambem ficam neste repositorio, dentro de `docker/`.
 - O backend e o frontend continuam em repositorios separados.
-- O Compose usa `BACKEND_PATH` e `FRONTEND_PATH` para localizar os codigos dos apps.
+- O Compose usa `BACKEND_PATH` e `FRONTEND_PATH` para localizar os codigos dos apps. O nome da pasta nao importa para o Docker, mas o caminho precisa apontar para a pasta correta.
 - O frontend roda com Nginx e chama a API por `/api`.
 - O backend executa `prisma db push`, roda o seed e inicia `node dist/server.js`.
-
